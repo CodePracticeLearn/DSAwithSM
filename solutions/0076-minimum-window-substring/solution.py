@@ -7,7 +7,7 @@ def min_window(s, t):
     need = Counter(t)
     missing = len(t)
     left = 0
-    start, end = 0, 0
+    result = ""
     for right, c in enumerate(s, 1):
         if need[c] > 0:
             missing -= 1
@@ -16,6 +16,7 @@ def min_window(s, t):
             while left < right and need[s[left]] < 0:
                 need[s[left]] += 1
                 left += 1
-            if end == 0 or right - left < end - start:
-                start, end = left, right
-    return s[start:end]
+            window = s[left:right]
+            if not result or len(window) < len(result):
+                result = window
+    return result
