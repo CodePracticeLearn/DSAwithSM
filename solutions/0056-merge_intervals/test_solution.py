@@ -27,3 +27,7 @@ def test_unsorted_input():
 
 def test_nested_intervals():
     assert merge([[1, 10], [2, 3], [4, 5], [6, 7]]) == [[1, 10]]
+
+
+def test_empty_input():
+    assert merge([]) == []
