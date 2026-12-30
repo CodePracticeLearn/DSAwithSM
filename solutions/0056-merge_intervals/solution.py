@@ -1,4 +1,6 @@
 def merge(intervals):
+    if not intervals:
+        return []
     intervals.sort(key=lambda x: x[0])
     merged = [intervals[0]]
     for start, end in intervals[1:]:

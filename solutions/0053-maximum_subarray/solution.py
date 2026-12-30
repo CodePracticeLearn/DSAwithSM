@@ -1,4 +1,6 @@
 def max_subarray(nums):
+    if not nums:
+        raise ValueError("nums must be a non-empty list")
     max_sum = nums[0]
     current_sum = nums[0]
     for num in nums[1:]:
